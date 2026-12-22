@@ -1,6 +1,21 @@
 <!doctype html>
 <html lang="sw">
 <head>
+  <script>
+(function() {
+  var passSiri = "WAQFU2027";
+  if (sessionStorage.getItem("waqfu_unlocked") !== "yes") {
+    var ingiza = prompt("Ukurasa huu umefungwa. Tafadhali ingiza Password:");
+    if (ingiza === passSiri) {
+      sessionStorage.setItem("waqfu_unlocked", "yes");
+    } else {
+      document.documentElement.innerHTML = "<body style='background:#032920;color:#fff;font-family:sans-serif;text-align:center;padding-top:25vh;'><h2>🔒 Ufikiaji Umezuiwa</h2><p>Password si sahihi. Tafadhali jaribu tena.</p><button onclick='location.reload()' style='padding:12px 24px;background:#d4af37;border:none;border-radius:8px;font-weight:bold;cursor:pointer;'>Jaribu Tena</button></body>";
+      window.stop();
+    }
+  }
+})();
+</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#054a39">
